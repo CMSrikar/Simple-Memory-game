@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Combinator Selectors</title>
+    <style>
+        div p { color: red; }              /* Descendant */
+        div > p { font-weight: bold; }     /* Child */
+        h1 + p { color: green; }           /* Adjacent sibling */
+        h2 ~ p { font-style: italic; }     /* General sibling */
+    </style>
+</head>
+<body>
+    <div>
+        <p>Descendant & Child</p>
+    </div>
+    <h1>Heading</h1>
+    <p>Adjacent Sibling</p>
+    <h2>Another Heading</h2>
+    <p>General Sibling 1</p>
+    <p>General Sibling 2</p>
+</body>
+</html>

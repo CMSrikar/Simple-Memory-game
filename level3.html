@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Level 3 - Final Challenge</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background-color: #b2dfdb; /* Light Teal background */
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: #0d47a1;
+    }
+
+    #welcomeText {
+      font-size: 1.2rem;
+      color: #1565c0;
+      margin-bottom: 10px;
+    }
+
+    #timer {
+      font-size: 1.2rem;
+      color: #d32f2f;
+      margin-bottom: 15px;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      justify-content: center;
+      margin: 20px auto;
+      width: 700px;
+    }
+
+    .card {
+      width: 130px;
+      height: 130px;
+      perspective: 1000px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .card-front {
+      background: #1976d2;
+      color: white;
+      font-size: 28px;
+    }
+
+    .card-back {
+      background: white;
+      transform: rotateY(180deg);
+    }
+
+    .card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .restart-btn {
+      margin-top: 20px;
+      background: #0d47a1;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .restart-btn:hover {
+      background: #08306b;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Level 3 - Final Challenge</h1>
+  <p id="welcomeText"></p>
+  <p id="timer"></p>
+
+  <div class="game-board" id="gameBoard"></div>
+  <button class="restart-btn" onclick="restartGame()">Restart Level</button>
+
+  <script>
+    const playerName = localStorage.getItem("playerName") || "Player";
+    document.getElementById("welcomeText").textContent = `${playerName}, this is the final level! All the best.`;
+
+    const companies = [
+      { name: "TCS Prime", img: "https://cdn.freebiesupply.com/logos/large/2x/tcs-logo-png-transparent.png" },
+      { name: "CodeChef", img: "https://sketchk237.github.io/portfolio/codechef-logo.png" },
+      { name: "Kaptius", img: "https://tse1.mm.bing.net/th?id=OIP.KmB6vwYzkkAxPC1nIHxAFQHaE8&pid=Api&P=0&h=220" },
+      { name: "IBM", img: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" },
+      { name: "Zeolite", img: "https://img.freepik.com/premium-vector/zeolite-technology-logo-design-vector_1031853-93.jpg" },
+      { name: "Darwinbox", img: "https://rec-data.kalibrr.com/www.kalibrr.com/logos/R2M4D6UBGXFVGEJ2C2A6UBRP2RJ75WUX3W5FF8L7-61cc431e.png" },
+      { name: "NetEnrich", img: "https://netenrich.com/hs-fs/hubfs/integrations/office-365-logo.jpg?width=600&height=600&name=office-365-logo.jpg" },
+      { name: "Kizen", img: "https://dcassetcdn.com/design_img/3623123/74975/74975_19895096_3623123_f8f1ee0b_image.jpg" }
+    ];
+
+    let cards = [];
+    companies.forEach(company => {
+      cards.push({ name: company.name, img: company.img });
+      cards.push({ name: company.name, img: company.img });
+    });
+
+    cards = cards.sort(() => 0.5 - Math.random());
+
+    const gameBoard = document.getElementById("gameBoard");
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let matchedPairs = 0;
+
+    function createCard(cardData) {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      const cardInner = document.createElement("div");
+      cardInner.classList.add("card-inner");
+
+      const cardFront = document.createElement("div");
+      cardFront.classList.add("card-front");
+      cardFront.textContent = "?";
+
+      const cardBack = document.createElement("div");
+      cardBack.classList.add("card-back");
+      const img = document.createElement("img");
+      img.src = cardData.img;
+      img.alt = cardData.name;
+      cardBack.appendChild(img);
+
+      cardInner.appendChild(cardFront);
+      cardInner.appendChild(cardBack);
+      card.appendChild(cardInner);
+
+      card.dataset.name = cardData.name;
+      card.addEventListener("click", () => flipCard(card));
+
+      return card;
+    }
+
+    function flipCard(card) {
+      if (lockBoard || card.classList.contains("flipped")) return;
+
+      card.classList.add("flipped");
+
+      if (!firstCard) {
+        firstCard = card;
+        return;
+      }
+
+      secondCard = card;
+      lockBoard = true;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (firstCard.dataset.name === secondCard.dataset.name) {
+        matchedPairs++;
+        if (matchedPairs === companies.length) {
+          clearInterval(timerInterval);
+          const timeTaken = 40 - timeLeft;
+          localStorage.setItem("level3Time", timeTaken);
+
+          setTimeout(() => {
+            alert(`Bravo ${playerName}! 🎉 You’ve completed all levels!`);
+            window.location.href = "last.html";
+          }, 600);
+        }
+        resetBoard();
+      } else {
+        setTimeout(() => {
+          firstCard.classList.remove("flipped");
+          secondCard.classList.remove("flipped");
+          resetBoard();
+        }, 1000);
+      }
+    }
+
+    function resetBoard() {
+      [firstCard, secondCard, lockBoard] = [null, null, false];
+    }
+
+    function restartGame() {
+      location.reload();
+    }
+
+    function initGame() {
+      gameBoard.innerHTML = "";
+      cards.forEach(cardData => {
+        const card = createCard(cardData);
+        gameBoard.appendChild(card);
+      });
+    }
+
+    initGame();
+
+    // Countdown Timer (40 seconds)
+    let timeLeft = 40;
+    const timerDisplay = document.getElementById("timer");
+    timerDisplay.textContent = `Time Left: ${timeLeft} seconds`;
+
+    const timerInterval = setInterval(() => {
+      timeLeft--;
+      timerDisplay.textContent = `Time Left: ${timeLeft} seconds`;
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        alert("⏰ Time's up! Try again.");
+        window.location.href = "index.html";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>

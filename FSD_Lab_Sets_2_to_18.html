@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FSD Lab Sets 2 to 18</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+        h1, h2, h3 { color: #2c3e50; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; border-left: 5px solid #3498db; }
+        section { margin-bottom: 50px; }
+    </style>
+</head>
+<body>
+    <h1>FSD Lab HTML Code (Set 2 to Set 18)</h1>
+<section><h2>Set 2</h2><h3>Hyperlink</h3><pre><code><a href="https://example.com" target="_blank">Open Example</a></code></pre><h3>CSS Combinators</h3><pre><code><style>
+div p { color: red; }
+div > p { font-weight: bold; }
+div + p { font-style: italic; }
+div ~ p { text-decoration: underline; }
+</style></code></pre><h3>Factorial</h3><pre><code><input type="number" id="num">
+<button onclick="factorial()">Factorial</button>
+<p id="result"></p>
+<script>
+function factorial() {
+    let n = parseInt(document.getElementById('num').value);
+    let fact = 1;
+    for (let i = 1; i <= n; i++) fact *= i;
+    document.getElementById('result').innerText = "Factorial: " + fact;
+}
+</script></code></pre></section><section><h2>Set 3</h2><h3>Photo Links</h3><pre><code><a href="https://profile1.com"><img src="me.jpg" width="150" height="150"></a>
+<a href="https://profile2.com"><img src="friend.jpg" width="150" height="150"></a></code></pre><h3>Fibonacci</h3><pre><code><input type="number" id="fibNum">
+<button onclick="generateFib()">Fibonacci</button>
+<p id="fibResult"></p>
+<script>
+function generateFib() {
+    let n = parseInt(document.getElementById('fibNum').value);
+    let a = 0, b = 1, result = [a];
+    while (b <= n) {
+        result.push(b);
+        [a, b] = [b, a + b];
+    }
+    document.getElementById('fibResult').innerText = result.join(', ');
+}
+</script></code></pre></section><section><h2>Set 4</h2><h3>Image Gallery</h3><pre><code><div style="display: flex; gap: 10px;"><img src="1.jpg" width="100"><img src="2.jpg" width="100"><img src="3.jpg" width="100"></div></code></pre><h3>Prime Numbers</h3><pre><code><input id="primeInput" type="number">
+<button onclick="showPrimes()">Prime</button>
+<p id="primeOutput"></p>
+<script>
+function showPrimes() {
+    let n = parseInt(document.getElementById('primeInput').value);
+    let primes = [];
+    for (let i = 2; i <= n; i++) {
+        let isPrime = true;
+        for (let j = 2; j <= Math.sqrt(i); j++) {
+            if (i % j === 0) { isPrime = false; break; }
+        }
+        if (isPrime) primes.push(i);
+    }
+    document.getElementById('primeOutput').innerText = primes.join(", ");
+}
+</script></code></pre></section>
+</body>
+</html>

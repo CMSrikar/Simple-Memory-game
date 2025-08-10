@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Memory Game - Home</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      background: #0f2027;
+      color: white;
+    }
+
+    canvas#background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: auto;
+      border: 4px solid #00e6e6;
+      border-radius: 20px;
+      animation: neonBorder 2s infinite alternate;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+    }
+
+    @keyframes neonBorder {
+      from {
+        box-shadow: 0 0 10px #00e6e6, 0 0 20px #00e6e6;
+      }
+      to {
+        box-shadow: 0 0 30px #00e6e6, 0 0 60px #00e6e6;
+      }
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #00e6e6;
+      text-shadow: 0 0 10px #00e6e6;
+    }
+
+    h2 {
+      font-size: 22px;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    .instructions, .advice {
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+      margin: 25px 0;
+    }
+
+    .instructions h3 {
+      color: #1de9b6;
+      font-size: 20px;
+    }
+
+    .instructions ul {
+      text-align: left;
+      margin: 0 auto;
+      max-width: 500px;
+      font-size: 17px;
+    }
+
+    .highlight {
+      color: #ff5252;
+      margin-top: 10px;
+    }
+
+    .start-btn {
+      background: #00e6e6;
+      color: #000;
+      padding: 15px 35px;
+      border-radius: 10px;
+      font-size: 18px;
+      border: none;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px #00e6e6;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.1);
+      background: #1de9b6;
+      box-shadow: 0 0 35px #1de9b6;
+    }
+
+    .game-env-images, .cards-images {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .game-image, .card-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .game-image:hover, .card-image:hover {
+      transform: scale(1.1);
+    }
+
+    .game-image img, .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 14px;
+      color: #90caf9;
+    }
+
+  </style>
+</head>
+<body>
+
+<canvas id="background"></canvas>
+
+<div class="container">
+  <h1>Welcome to the Memory Challenge!</h1>
+  <h2>Are you ready to test your memory skills?</h2>
+
+  <div class="instructions">
+    <h3>Instructions</h3>
+    <ul>
+      <li>Click on any card to flip and reveal the logo.</li>
+      <li>Match two identical cards to lock them open.</li>
+      <li>Clear all pairs before time runs out!</li>
+    </ul>
+    <p class="highlight">Tip: Remember positions fast to level up faster!</p>
+  </div>
+
+  <div class="advice">
+    Advice: Stay focused — your memory is your superpower!
+  </div>
+
+  <div class="game-env-images">
+    <div class="game-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/860/860760.png" alt="Controller">
+    </div>
+    <div class="game-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712102.png" alt="Puzzle Brain">
+    </div>
+    <div class="game-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/2985/2985169.png" alt="Gamepad">
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startGame()">Start Game</button>
+
+  <div class="cards-images">
+    <div class="card-image">
+      <img src="https://sketchk237.github.io/portfolio/codechef-logo.png" alt="CodeChef Logo">
+    </div>
+    <div class="card-image">
+      <img src="https://img.freepik.com/premium-vector/zeolite-technology-logo-design-vector_1031853-93.jpg" alt="Zeolite Logo">
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>About:</strong> Memory Challenge is a brain-teasing game that boosts your focus and memory.</p>
+    <p><strong>Contact:</strong> memorygame@example.com</p>
+    <p>&copy; 2025 Memory Game. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+  function startGame() {
+    window.location.href = "level1.html";
+  }
+
+  // Canvas Particle Background
+  const canvas = document.getElementById('background');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const maxParticles = 100;
+
+  for (let i = 0; i < maxParticles; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 1,
+      vy: (Math.random() - 0.5) * 1,
+      radius: Math.random() * 2 + 1
+    });
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00e6e6';
+    for (let p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    }
+    requestAnimationFrame(drawParticles);
+  }
+
+  drawParticles();
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>

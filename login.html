@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+      background-size: 600% 600%;
+      animation: bgAnimate 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #00ffc3;
+    }
+
+    @keyframes bgAnimate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .login-container {
+      background-color: rgba(10, 10, 30, 0.9);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00ffc3;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00ffc3;
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ffc3;
+    }
+
+    .welcome-board {
+      background-color: rgba(0, 255, 195, 0.1);
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      background-color: #1c1c3a;
+      border: 1px solid #00ffc3;
+      color: #ffffff;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #00ffc3;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      font-size: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #00bfa6;
+      box-shadow: 0 0 10px #00ffc3;
+    }
+
+    .back-btn {
+      margin-top: 10px;
+      background-color: transparent;
+      color: #00ffc3;
+      padding: 8px 15px;
+      border: 1px solid #00ffc3;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .back-btn:hover {
+      background-color: #00ffc322;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 5px 0 3px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    select.input-field {
+      background-color: #1c1c3a;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Welcome to the Game</h1>
+    <div class="welcome-board">
+      Please log in to continue your quest. Let the battle of memory begin!
+    </div>
+
+    <form id="loginForm">
+      <input class="input-field" type="text" id="username" placeholder="Enter your name" required>
+      <input class="input-field" type="password" id="password" placeholder="Enter your password" required>
+
+      <label for="gender">Select Gender:</label>
+      <select id="gender" class="input-field" required>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="student-status">Are you a student?</label>
+      <select id="student-status" class="input-field" required>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <button type="submit" class="submit-btn">Log In</button>
+      <button type="button" class="back-btn" onclick="window.history.back();">Go Back</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const gender = document.getElementById('gender').value;
+      const isStudent = document.getElementById('student-status').value;
+
+      localStorage.setItem('username', name);
+      localStorage.setItem('password', password);
+      localStorage.setItem('gender', gender);
+      localStorage.setItem('isStudent', isStudent);
+
+      window.location.href = 'index.html';
+    });
+  </script>
+
+</body>
+</html>

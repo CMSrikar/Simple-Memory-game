@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Summary</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #000000, #0f0f0f, #1a1a1a, #000000);
+      background-size: 800% 800%;
+      animation: backgroundAnimation 30s ease infinite;
+      color: #00ffe1;
+      text-align: center;
+      padding: 50px;
+    }
+
+    @keyframes backgroundAnimation {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      color: #00f9ff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00f9ff, 0 0 20px #00f9ff, 0 0 40px #00f9ff;
+    }
+
+    .summary-container {
+      max-width: 550px;
+      margin: 0 auto;
+      background-color: rgba(10, 10, 10, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #00e5ff, 0 0 40px #1de9b6, 0 0 60px #00f9ff;
+    }
+
+    .congratulations-image {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 20px #00e5ff, 0 0 30px #18ffff;
+    }
+
+    .summary h2 {
+      margin-top: 10px;
+      margin-bottom: 25px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+    }
+
+    .level-data {
+      text-align: left;
+      margin: 12px 0;
+      font-size: 18px;
+      color: #c6faff;
+      text-shadow: 0 0 5px #00caff;
+    }
+
+    .restart-btn {
+      margin-top: 30px;
+      background: transparent;
+      color: #00ffea;
+      padding: 12px 26px;
+      font-size: 16px;
+      border: 2px solid #00ffea;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00ffe1, 0 0 25px #00e5ff;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .restart-btn:hover {
+      background: #00ffea;
+      color: black;
+      box-shadow: 0 0 30px #00e5ff, 0 0 50px #1de9b6, 0 0 70px #00f9ff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Congratulations!</h1>
+  <div class="summary-container">
+    <img src="back2.jpg" alt="Congratulations Image" class="congratulations-image">
+
+    <div class="summary">
+      <h2>Level Completion Summary</h2>
+
+      <div class="level-data">Level 1 Time: <span id="level1Time">Loading...</span> seconds</div>
+      <div class="level-data">Level 1 Accuracy: <span id="level1Accuracy">Loading...</span>%</div>
+
+      <div class="level-data">Level 2 Time: <span id="level2Time">Loading...</span> seconds</div>
+      <div class="level-data">Level 2 Accuracy: <span id="level2Accuracy">Loading...</span>%</div>
+
+      <div class="level-data">Level 3 Time: <span id="level3Time">Loading...</span> seconds</div>
+      <div class="level-data">Level 3 Accuracy: <span id="level3Accuracy">Loading...</span>%</div>
+
+      <button class="restart-btn" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("level1Time").textContent = localStorage.getItem("level1Time") || "N/A";
+    document.getElementById("level1Accuracy").textContent = localStorage.getItem("level1Accuracy") || "N/A";
+
+    document.getElementById("level2Time").textContent = localStorage.getItem("level2Time") || "N/A";
+    document.getElementById("level2Accuracy").textContent = localStorage.getItem("level2Accuracy") || "N/A";
+
+    document.getElementById("level3Time").textContent = localStorage.getItem("level3Time") || "N/A";
+    document.getElementById("level3Accuracy").textContent = localStorage.getItem("level3Accuracy") || "N/A";
+
+    function restartGame() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
